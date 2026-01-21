@@ -19,11 +19,13 @@ permissions:
 concurrency:
   group: 'deploy-production'
   cancel-in-progress: true
-
 jobs:
   build-deploy:
     name: Build application on `main`
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -39,7 +41,7 @@ jobs:
       - name: Upload Page artifact to GitHub Pages
         uses: actions/upload-pages-artifact@v4
         with:
-          path: './dist' # Upload dist repository
+          path: './dist'
           retention-days: 30
       - name: Deploy to GitHub Pages
         id: deployment
